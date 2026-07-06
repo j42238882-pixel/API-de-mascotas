@@ -1,0 +1,46 @@
+### 1. Comprobación del Servidor
+GET http://localhost:3000/
+Accept: application/json
+
+###
+
+### 2. Listar todas las mascotas
+GET http://localhost:3000/mascotas
+Accept: application/json
+
+###
+
+### 3. Crear una nueva mascota (Exitoso)
+POST http://localhost:3000/mascotas
+Content-Type: application/json
+
+{
+  "nombre": "Coco",
+  "especie": "Loro",
+  "edad": 4,
+  "dueño": "Sofía"
+}
+
+###
+
+### 4. Crear una mascota (Fallido - Sin nombre)
+POST http://localhost:3000/mascotas
+Content-Type: application/json
+
+{
+  "especie": "Loro",
+  "edad": 4,
+  "dueño": "Sofía"
+}
+
+###
+
+### 5. Eliminar mascota por ID (Exitoso - Usar ID "1", "2" o "3")
+DELETE http://localhost:3000/mascotas/1
+Accept: application/json
+
+###
+
+### 6. Eliminar mascota por ID (Fallido - ID Inexistente)
+DELETE http://localhost:3000/mascotas/id-inexistente-123
+Accept: application/json

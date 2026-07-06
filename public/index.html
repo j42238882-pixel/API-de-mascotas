@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Documentación y panel interactivo de la API de Mascotas. Consulta los endpoints, prueba las peticiones y gestiona los datos.">
+  <title>PetAPI — Documentación</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Animated Background -->
+  <div class="bg-animation">
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+    <div class="bg-orb bg-orb-3"></div>
+    <div class="bg-grid"></div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#hero" class="nav-logo">
+        <span class="logo-icon">🐾</span>
+        <span class="logo-text">Pet<span class="logo-accent">API</span></span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#features" class="nav-link">Características</a></li>
+        <li><a href="#architecture" class="nav-link">Arquitectura</a></li>
+        <li><a href="#endpoints" class="nav-link">Endpoints</a></li>
+        <li><a href="#playground" class="nav-link">Playground</a></li>
+        <li><a href="#status-codes" class="nav-link">Códigos</a></li>
+      </ul>
+      <div class="nav-actions">
+        <div class="status-badge" id="statusBadge">
+          <span class="status-dot"></span>
+          <span class="status-text">Conectando...</span>
+        </div>
+        <button class="hamburger" id="hamburger" aria-label="Menú de navegación">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+    <div class="hero-content">
+      <div class="hero-badge animate-fade-in">
+        <span class="badge-dot"></span>
+        v1.0 — REST API
+      </div>
+      <h1 class="hero-title animate-fade-in-up">
+        API de <span class="gradient-text">Mascotas</span>
+      </h1>
+
+      <div class="hero-actions animate-fade-in-up delay-2">
+        <a href="#playground" class="btn btn-primary">
+          <span class="btn-icon">⚡</span>
+          Probar la API
+        </a>
+        <a href="#endpoints" class="btn btn-secondary">
+          <span class="btn-icon">📖</span>
+          Ver endpoints
+        </a>
+      </div>
+      <div class="hero-stats animate-fade-in-up delay-3">
+        <div class="stat">
+          <span class="stat-number" id="statEndpoints">3</span>
+          <span class="stat-label">Endpoints</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-number" id="statMascotas">0</span>
+          <span class="stat-label">Mascotas</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-number">REST</span>
+          <span class="stat-label">Arquitectura</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual animate-fade-in delay-2">
+      <div class="code-window">
+        <div class="code-header">
+          <div class="code-dots">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+          </div>
+          <span class="code-title">GET /mascotas</span>
+        </div>
+        <pre class="code-body"><code id="heroCode">{
+  <span class="json-key">"status"</span>: <span class="json-string">"success"</span>,
+  <span class="json-key">"data"</span>: [
+    {
+      <span class="json-key">"id"</span>: <span class="json-string">"1"</span>,
+      <span class="json-key">"nombre"</span>: <span class="json-string">"Bobby"</span>,
+      <span class="json-key">"especie"</span>: <span class="json-string">"Perro"</span>,
+      <span class="json-key">"edad"</span>: <span class="json-number">3</span>,
+      <span class="json-key">"dueño"</span>: <span class="json-string">"Juan Pérez"</span>
+    }
+  ]
+}</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="section features" id="features">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Características</span>
+        <h2 class="section-title">¿Qué incluye?</h2>
+        <p class="section-subtitle">Un resumen de las tecnologías y decisiones detrás de esta API</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card" data-animate>
+          <div class="feature-icon-wrap">
+            <span class="feature-icon">🚀</span>
+          </div>
+          <h3 class="feature-title">Express.js</h3>
+          <p class="feature-desc">Usa Express v4 con ES Modules, así el código queda organizado con import/export.</p>
+        </div>
+        <div class="feature-card" data-animate>
+          <div class="feature-icon-wrap">
+            <span class="feature-icon">🛡️</span>
+          </div>
+          <h3 class="feature-title">Validaciones</h3>
+          <p class="feature-desc">Revisa que los datos estén completos y sean del tipo correcto antes de guardar algo.</p>
+        </div>
+        <div class="feature-card" data-animate>
+          <div class="feature-icon-wrap">
+            <span class="feature-icon">📦</span>
+          </div>
+          <h3 class="feature-title">Modular</h3>
+          <p class="feature-desc">El código está separado en rutas, controladores y datos para que sea fácil de entender.</p>
+        </div>
+        <div class="feature-card" data-animate>
+          <div class="feature-icon-wrap">
+            <span class="feature-icon">🔑</span>
+          </div>
+          <h3 class="feature-title">IDs únicos</h3>
+          <p class="feature-desc">Cada mascota recibe un ID generado automáticamente con crypto.randomUUID().</p>
+        </div>
+        <div class="feature-card" data-animate>
+          <div class="feature-icon-wrap">
+            <span class="feature-icon">⚡</span>
+          </div>
+          <h3 class="feature-title">En memoria</h3>
+          <p class="feature-desc">Los datos se guardan en un array. No necesitas instalar ni configurar una base de datos.</p>
+        </div>
+        <div class="feature-card" data-animate>
+          <div class="feature-icon-wrap">
+            <span class="feature-icon">🔄</span>
+          </div>
+          <h3 class="feature-title">Respuestas JSON</h3>
+          <p class="feature-desc">Todas las respuestas siguen el mismo formato: status, message y data.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Architecture Section -->
+  <section class="section architecture" id="architecture">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Arquitectura</span>
+        <h2 class="section-title">¿Cómo funciona?</h2>
+        <p class="section-subtitle">El recorrido que hace cada petición dentro del servidor</p>
+      </div>
+      <div class="arch-flow">
+        <div class="arch-step" data-animate>
+          <div class="arch-step-number">1</div>
+          <div class="arch-step-icon">🌐</div>
+          <h4 class="arch-step-title">Cliente</h4>
+          <p class="arch-step-desc">Envía petición HTTP</p>
+        </div>
+        <div class="arch-arrow" data-animate>→</div>
+        <div class="arch-step" data-animate>
+          <div class="arch-step-number">2</div>
+          <div class="arch-step-icon">⚙️</div>
+          <h4 class="arch-step-title">server.js</h4>
+          <p class="arch-step-desc">Middleware & Parsing</p>
+        </div>
+        <div class="arch-arrow" data-animate>→</div>
+        <div class="arch-step" data-animate>
+          <div class="arch-step-number">3</div>
+          <div class="arch-step-icon">🛤️</div>
+          <h4 class="arch-step-title">Routes</h4>
+          <p class="arch-step-desc">Enrutamiento modular</p>
+        </div>
+        <div class="arch-arrow" data-animate>→</div>
+        <div class="arch-step" data-animate>
+          <div class="arch-step-number">4</div>
+          <div class="arch-step-icon">🧠</div>
+          <h4 class="arch-step-title">Controller</h4>
+          <p class="arch-step-desc">Lógica & Validación</p>
+        </div>
+        <div class="arch-arrow" data-animate>→</div>
+        <div class="arch-step" data-animate>
+          <div class="arch-step-number">5</div>
+          <div class="arch-step-icon">💾</div>
+          <h4 class="arch-step-title">Data</h4>
+          <p class="arch-step-desc">Array en Memoria</p>
+        </div>
+      </div>
+
+      <!-- File structure -->
+      <div class="file-tree" data-animate>
+        <div class="file-tree-header">
+          <span class="file-tree-icon">📁</span>
+          <span>Estructura del Proyecto</span>
+        </div>
+        <div class="file-tree-content">
+          <div class="file-item folder">
+            <span class="file-indent"></span>
+            <span class="file-icon">📂</span> api-mascotas/
+          </div>
+          <div class="file-item folder">
+            <span class="file-indent level-1"></span>
+            <span class="file-icon">📂</span> controllers/
+          </div>
+          <div class="file-item file">
+            <span class="file-indent level-2"></span>
+            <span class="file-icon">📄</span> mascotas.controller.js
+            <span class="file-tag">Lógica</span>
+          </div>
+          <div class="file-item folder">
+            <span class="file-indent level-1"></span>
+            <span class="file-icon">📂</span> data/
+          </div>
+          <div class="file-item file">
+            <span class="file-indent level-2"></span>
+            <span class="file-icon">📄</span> mascotas.data.js
+            <span class="file-tag tag-data">Datos</span>
+          </div>
+          <div class="file-item folder">
+            <span class="file-indent level-1"></span>
+            <span class="file-icon">📂</span> routes/
+          </div>
+          <div class="file-item file">
+            <span class="file-indent level-2"></span>
+            <span class="file-icon">📄</span> mascotas.routes.js
+            <span class="file-tag tag-route">Rutas</span>
+          </div>
+          <div class="file-item folder">
+            <span class="file-indent level-1"></span>
+            <span class="file-icon">📂</span> public/
+          </div>
+          <div class="file-item file">
+            <span class="file-indent level-2"></span>
+            <span class="file-icon">🌐</span> index.html
+            <span class="file-tag tag-web">Web</span>
+          </div>
+          <div class="file-item file">
+            <span class="file-indent level-1"></span>
+            <span class="file-icon">📄</span> server.js
+            <span class="file-tag tag-server">Servidor</span>
+          </div>
+          <div class="file-item file">
+            <span class="file-indent level-1"></span>
+            <span class="file-icon">📄</span> package.json
+          </div>
+          <div class="file-item file">
+            <span class="file-indent level-1"></span>
+            <span class="file-icon">🔒</span> .env
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Endpoints Section -->
+  <section class="section endpoints" id="endpoints">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Endpoints</span>
+        <h2 class="section-title">Endpoints disponibles</h2>
+        <p class="section-subtitle">Las rutas que puedes usar, con ejemplos de petición y respuesta</p>
+      </div>
+
+      <!-- Endpoint 1: GET -->
+      <div class="endpoint-card" data-animate>
+        <div class="endpoint-header">
+          <span class="method-badge method-get">GET</span>
+          <span class="endpoint-path">/mascotas</span>
+          <span class="endpoint-desc-short">Obtener todas las mascotas</span>
+        </div>
+        <div class="endpoint-body">
+          <p class="endpoint-description">Retorna la lista completa de mascotas almacenadas en memoria.</p>
+          <div class="endpoint-details">
+            <div class="detail-section">
+              <h5 class="detail-title">Respuesta Exitosa</h5>
+              <span class="status-code code-200">200 OK</span>
+              <pre class="code-block"><code>{
+  "status": "success",
+  "data": [
+    {
+      "id": "1",
+      "nombre": "Bobby",
+      "especie": "Perro",
+      "edad": 3,
+      "dueño": "Juan Pérez"
+    }
+  ]
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Endpoint 2: POST -->
+      <div class="endpoint-card" data-animate>
+        <div class="endpoint-header">
+          <span class="method-badge method-post">POST</span>
+          <span class="endpoint-path">/mascotas</span>
+          <span class="endpoint-desc-short">Registrar nueva mascota</span>
+        </div>
+        <div class="endpoint-body">
+          <p class="endpoint-description">Crea una nueva mascota con validación de datos y genera un UUID automáticamente.</p>
+          <div class="endpoint-details">
+            <div class="detail-section">
+              <h5 class="detail-title">Cuerpo de la Petición</h5>
+              <pre class="code-block"><code>{
+  "nombre": "Coco",
+  "especie": "Loro",
+  "edad": 4,
+  "dueño": "Sofía"
+}</code></pre>
+            </div>
+            <div class="detail-section">
+              <h5 class="detail-title">Campos Requeridos</h5>
+              <div class="fields-table">
+                <div class="field-row">
+                  <span class="field-name">nombre</span>
+                  <span class="field-type">String</span>
+                  <span class="field-required">Requerido</span>
+                </div>
+                <div class="field-row">
+                  <span class="field-name">especie</span>
+                  <span class="field-type">String</span>
+                  <span class="field-required">Requerido</span>
+                </div>
+                <div class="field-row">
+                  <span class="field-name">edad</span>
+                  <span class="field-type">Number</span>
+                  <span class="field-required">Requerido</span>
+                </div>
+                <div class="field-row">
+                  <span class="field-name">dueño</span>
+                  <span class="field-type">String</span>
+                  <span class="field-required">Requerido</span>
+                </div>
+              </div>
+            </div>
+            <div class="detail-section">
+              <h5 class="detail-title">Respuesta Exitosa</h5>
+              <span class="status-code code-201">201 Created</span>
+              <pre class="code-block"><code>{
+  "status": "success",
+  "message": "Mascota registrada exitosamente.",
+  "data": {
+    "id": "uuid-auto-generado",
+    "nombre": "Coco",
+    "especie": "Loro",
+    "edad": 4,
+    "dueño": "Sofía"
+  }
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Endpoint 3: DELETE -->
+      <div class="endpoint-card" data-animate>
+        <div class="endpoint-header">
+          <span class="method-badge method-delete">DELETE</span>
+          <span class="endpoint-path">/mascotas/:id</span>
+          <span class="endpoint-desc-short">Eliminar mascota por ID</span>
+        </div>
+        <div class="endpoint-body">
+          <p class="endpoint-description">Elimina una mascota específica usando su identificador único.</p>
+          <div class="endpoint-details">
+            <div class="detail-section">
+              <h5 class="detail-title">Parámetros URL</h5>
+              <div class="fields-table">
+                <div class="field-row">
+                  <span class="field-name">:id</span>
+                  <span class="field-type">String</span>
+                  <span class="field-required">En URL</span>
+                </div>
+              </div>
+            </div>
+            <div class="detail-section">
+              <h5 class="detail-title">Respuesta Exitosa</h5>
+              <span class="status-code code-200">200 OK</span>
+              <pre class="code-block"><code>{
+  "status": "success",
+  "message": "Mascota eliminada correctamente.",
+  "data": {
+    "id": "1",
+    "nombre": "Bobby",
+    "especie": "Perro",
+    "edad": 3,
+    "dueño": "Juan Pérez"
+  }
+}</code></pre>
+            </div>
+            <div class="detail-section">
+              <h5 class="detail-title">Error</h5>
+              <span class="status-code code-404">404 Not Found</span>
+              <pre class="code-block"><code>{
+  "status": "fail",
+  "message": "Mascota con ID \"xyz\" no encontrada."
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Playground Section -->
+  <section class="section playground" id="playground">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Playground</span>
+        <h2 class="section-title">Prueba la API</h2>
+        <p class="section-subtitle">Haz peticiones reales a la API desde aquí mismo</p>
+      </div>
+      
+      <div class="playground-layout">
+        <!-- Left: Controls -->
+        <div class="playground-controls">
+          <!-- Tab Buttons -->
+          <div class="playground-tabs">
+            <button class="playground-tab active" data-tab="get" id="tabGet">
+              <span class="method-badge method-get small">GET</span>
+              Listar
+            </button>
+            <button class="playground-tab" data-tab="post" id="tabPost">
+              <span class="method-badge method-post small">POST</span>
+              Crear
+            </button>
+            <button class="playground-tab" data-tab="delete" id="tabDelete">
+              <span class="method-badge method-delete small">DELETE</span>
+              Eliminar
+            </button>
+          </div>
+
+          <!-- GET Panel -->
+          <div class="tab-panel active" id="panelGet">
+            <div class="panel-info">
+              <div class="panel-url">
+                <span class="method-badge method-get">GET</span>
+                <span class="url-text">/mascotas</span>
+              </div>
+              <p class="panel-desc">Obtiene todas las mascotas registradas en la base de datos en memoria.</p>
+            </div>
+            <button class="btn btn-primary btn-full" id="btnGetMascotas">
+              <span class="btn-icon">🚀</span>
+              Enviar Petición
+            </button>
+          </div>
+
+          <!-- POST Panel -->
+          <div class="tab-panel" id="panelPost">
+            <div class="panel-info">
+              <div class="panel-url">
+                <span class="method-badge method-post">POST</span>
+                <span class="url-text">/mascotas</span>
+              </div>
+              <p class="panel-desc">Registra una nueva mascota. Todos los campos son obligatorios.</p>
+            </div>
+            <form class="playground-form" id="formPost">
+              <div class="form-group">
+                <label for="inputNombre">Nombre</label>
+                <input type="text" id="inputNombre" placeholder="Ej: Firulais" required>
+              </div>
+              <div class="form-group">
+                <label for="inputEspecie">Especie</label>
+                <input type="text" id="inputEspecie" placeholder="Ej: Perro" required>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="inputEdad">Edad</label>
+                  <input type="number" id="inputEdad" placeholder="Ej: 3" min="0" required>
+                </div>
+                <div class="form-group">
+                  <label for="inputDueno">Dueño</label>
+                  <input type="text" id="inputDueno" placeholder="Ej: María" required>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary btn-full" id="btnPostMascota">
+                <span class="btn-icon">➕</span>
+                Registrar Mascota
+              </button>
+            </form>
+          </div>
+
+          <!-- DELETE Panel -->
+          <div class="tab-panel" id="panelDelete">
+            <div class="panel-info">
+              <div class="panel-url">
+                <span class="method-badge method-delete">DELETE</span>
+                <span class="url-text">/mascotas/:id</span>
+              </div>
+              <p class="panel-desc">Elimina una mascota por su ID único.</p>
+            </div>
+            <div class="form-group">
+              <label for="inputDeleteId">ID de la Mascota</label>
+              <input type="text" id="inputDeleteId" placeholder="Ej: 1">
+            </div>
+            <button class="btn btn-danger btn-full" id="btnDeleteMascota">
+              <span class="btn-icon">🗑️</span>
+              Eliminar Mascota
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Response -->
+        <div class="playground-response">
+          <div class="response-header">
+            <span class="response-title">Respuesta</span>
+            <div class="response-meta">
+              <span class="response-status" id="responseStatus">—</span>
+              <span class="response-time" id="responseTime">—</span>
+            </div>
+          </div>
+          <pre class="response-body" id="responseBody"><code>// La respuesta aparecerá aquí
+// Selecciona un endpoint y envía una petición</code></pre>
+        </div>
+      </div>
+
+      <!-- Live Pets Table -->
+      <div class="pets-table-section" data-animate>
+        <div class="pets-table-header">
+          <h3 class="pets-table-title">
+            <span>🐾</span> Mascotas en Memoria
+            <span class="pets-count" id="petsCount">0</span>
+          </h3>
+          <button class="btn btn-secondary btn-sm" id="btnRefreshTable">
+            <span class="btn-icon">🔄</span>
+            Actualizar
+          </button>
+        </div>
+        <div class="table-wrap">
+          <table class="pets-table" id="petsTable">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Especie</th>
+                <th>Edad</th>
+                <th>Dueño</th>
+                <th>Acción</th>
+              </tr>
+            </thead>
+            <tbody id="petsTableBody">
+              <tr class="empty-row">
+                <td colspan="6">
+                  <div class="empty-state">
+                    <span class="empty-icon">📋</span>
+                    <p>Cargando mascotas...</p>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Status Codes Section -->
+  <section class="section status-codes" id="status-codes">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Códigos HTTP</span>
+        <h2 class="section-title">Códigos de respuesta</h2>
+        <p class="section-subtitle">Los códigos de estado que puede devolver cada endpoint</p>
+      </div>
+      <div class="codes-grid">
+        <div class="code-card" data-animate>
+          <div class="code-badge code-200">200</div>
+          <h4>OK</h4>
+          <p>Todo salió bien. Se devuelven los datos pedidos.</p>
+        </div>
+        <div class="code-card" data-animate>
+          <div class="code-badge code-201">201</div>
+          <h4>Created</h4>
+          <p>La mascota se creó y se guardó correctamente.</p>
+        </div>
+        <div class="code-card" data-animate>
+          <div class="code-badge code-400">400</div>
+          <h4>Bad Request</h4>
+          <p>Falta algún campo o los datos enviados no son válidos.</p>
+        </div>
+        <div class="code-card" data-animate>
+          <div class="code-badge code-404">404</div>
+          <h4>Not Found</h4>
+          <p>No se encontró una mascota con ese ID.</p>
+        </div>
+        <div class="code-card" data-animate>
+          <div class="code-badge code-500">500</div>
+          <h4>Server Error</h4>
+          <p>Algo falló dentro del servidor. Se captura con try/catch.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-logo">
+          <span class="logo-icon">🐾</span>
+          <span class="logo-text">Pet<span class="logo-accent">API</span></span>
+        </div>
+        <p class="footer-text">API para gestionar mascotas — Proyecto con Node.js y Express</p>
+        <div class="footer-tech">
+          <span class="tech-tag">Node.js</span>
+          <span class="tech-tag">Express</span>
+          <span class="tech-tag">ES Modules</span>
+          <span class="tech-tag">REST</span>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 PetAPI — Hecho con ❤️</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
