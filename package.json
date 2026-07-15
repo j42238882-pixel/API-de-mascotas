@@ -1,7 +1,7 @@
 {
   "name": "api-mascotas",
   "version": "1.0.0",
-  "description": "API RESTful modular en memoria para la gestión de mascotas usando ES Modules",
+  "description": "API RESTful modular con SQLite para la gestión de mascotas usando ES Modules",
   "type": "module",
   "main": "server.js",
   "scripts": {
@@ -12,6 +12,7 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "better-sqlite3": "^12.11.1",
     "dotenv": "^16.4.5",
     "express": "^4.19.2"
   },

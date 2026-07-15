@@ -32,8 +32,8 @@ app.get('/api/status', (req, res) => {
   });
 });
 
-// Registrar las rutas modulares
-app.use('/mascotas', mascotasRoutes);
+// Registrar las rutas modulares con el prefijo /api
+app.use('/api/mascotas', mascotasRoutes);
 
 // Manejo global de rutas no encontradas (404)
 app.use((req, res) => {

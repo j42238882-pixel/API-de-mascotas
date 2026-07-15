@@ -4,43 +4,74 @@ Accept: application/json
 
 ###
 
-### 2. Listar todas las mascotas
-GET http://localhost:3000/mascotas
+### 2. Comprobación de Estado de la API
+GET http://localhost:3000/api/status
 Accept: application/json
 
 ###
 
-### 3. Crear una nueva mascota (Exitoso)
-POST http://localhost:3000/mascotas
+### 3. Listar todas las mascotas
+GET http://localhost:3000/api/mascotas
+Accept: application/json
+
+###
+
+### 4. Obtener una mascota por ID (Exitoso - Usar ID "1", "2" o "3")
+GET http://localhost:3000/api/mascotas/1
+Accept: application/json
+
+###
+
+### 5. Obtener una mascota por ID (Fallido - ID Inexistente)
+GET http://localhost:3000/api/mascotas/id-inexistente-123
+Accept: application/json
+
+###
+
+### 6. Crear una nueva mascota (Exitoso)
+POST http://localhost:3000/api/mascotas
 Content-Type: application/json
 
 {
   "nombre": "Coco",
   "especie": "Loro",
   "edad": 4,
-  "dueño": "Sofía"
+  "dueno": "Sofía"
 }
 
 ###
 
-### 4. Crear una mascota (Fallido - Sin nombre)
-POST http://localhost:3000/mascotas
+### 7. Crear una mascota (Fallido - Sin nombre)
+POST http://localhost:3000/api/mascotas
 Content-Type: application/json
 
 {
   "especie": "Loro",
   "edad": 4,
-  "dueño": "Sofía"
+  "dueno": "Sofía"
 }
 
 ###
 
-### 5. Eliminar mascota por ID (Exitoso - Usar ID "1", "2" o "3")
-DELETE http://localhost:3000/mascotas/1
+### 8. Actualizar una mascota (Exitoso)
+PUT http://localhost:3000/api/mascotas/1
+Content-Type: application/json
+
+{
+  "nombre": "Bobby Jr.",
+  "especie": "Perro",
+  "edad": 4,
+  "dueno": "Juan Pérez"
+}
+
+###
+
+### 9. Eliminar mascota por ID (Exitoso - Usar ID "1", "2" o "3")
+DELETE http://localhost:3000/api/mascotas/1
 Accept: application/json
 
 ###
 
-### 6. Eliminar mascota por ID (Fallido - ID Inexistente)
-DELETE http://localhost:3000/mascotas/id-inexistente-123
+### 10. Eliminar mascota por ID (Fallido - ID Inexistente)
+DELETE http://localhost:3000/api/mascotas/id-inexistente-123
 Accept: application/json

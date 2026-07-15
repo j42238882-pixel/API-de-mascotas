@@ -165,7 +165,7 @@ async function handleGet() {
 
   const startTime = performance.now();
   try {
-    const res = await fetch(`${API_BASE}/mascotas`);
+    const res = await fetch(`${API_BASE}/api/mascotas`);
     const data = await res.json();
     const elapsed = Math.round(performance.now() - startTime);
 
@@ -200,14 +200,14 @@ async function handlePost(e) {
 
   const startTime = performance.now();
   try {
-    const res = await fetch(`${API_BASE}/mascotas`, {
+    const res = await fetch(`${API_BASE}/api/mascotas`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         nombre,
         especie,
         edad: parseInt(edad),
-        dueño
+        dueno: dueño
       })
     });
     const data = await res.json();
@@ -245,7 +245,7 @@ async function handleDelete() {
 
   const startTime = performance.now();
   try {
-    const res = await fetch(`${API_BASE}/mascotas/${id}`, {
+    const res = await fetch(`${API_BASE}/api/mascotas/${id}`, {
       method: 'DELETE'
     });
     const data = await res.json();
@@ -309,7 +309,7 @@ function syntaxHighlight(json) {
 // ===== Pets Table =====
 async function loadPetsTable() {
   try {
-    const res = await fetch(`${API_BASE}/mascotas`);
+    const res = await fetch(`${API_BASE}/api/mascotas`);
     const data = await res.json();
     const pets = data.data || [];
 
@@ -351,7 +351,7 @@ async function loadPetsTable() {
           <td><strong>${escapeHtml(pet.nombre)}</strong></td>
           <td><span class="species-badge">${emoji} ${escapeHtml(pet.especie)}</span></td>
           <td>${pet.edad} ${pet.edad === 1 ? 'año' : 'años'}</td>
-          <td>${escapeHtml(pet.dueño)}</td>
+          <td>${escapeHtml(pet.dueno)}</td>
           <td>
             <button class="delete-btn" onclick="deletePetFromTable('${pet.id}', '${escapeHtml(pet.nombre)}')">
               🗑️ Eliminar
@@ -377,7 +377,7 @@ async function loadPetsTable() {
 // Delete from table button
 async function deletePetFromTable(id, name) {
   try {
-    const res = await fetch(`${API_BASE}/mascotas/${id}`, { method: 'DELETE' });
+    const res = await fetch(`${API_BASE}/api/mascotas/${id}`, { method: 'DELETE' });
     const data = await res.json();
 
     if (res.status === 200) {
